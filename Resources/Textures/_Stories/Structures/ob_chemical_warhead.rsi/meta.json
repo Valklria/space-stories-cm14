@@ -1,7 +1,7 @@
 {
 "version": 1,
 "license": "CC-BY-SA-3.0",
-"copyright": "Created for Space Stories",
+"copyright": "Created by-Kirigaya_01",
 "size": { "x": 64, "y": 32 },
 "states": [
 { "name": "icon_empty" },

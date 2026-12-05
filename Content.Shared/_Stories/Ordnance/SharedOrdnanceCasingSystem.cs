@@ -725,7 +725,21 @@ public sealed class SharedOrdnanceCasingSystem : EntitySystem
         var isMineArmed = TryComp<RMCLandmineComponent>(ent, out var mine) && mine.Armed;
         var isStuck = TryComp<StickyComponent>(ent, out var sticky) && sticky.StuckTo != null;
 
-        if (_tag.HasTag(ent, "RMCLaunchTube"))
+        if (ent.Comp.RequiredAssemblyMode == "FourDualIgniter")
+        {
+            var completedPairs = GetTriggerHolders(ent, ent.Comp)
+                .Count(pair => pair.Holder.IsLocked && CountIgniters(pair.Holder) == 2);
+
+            state = completedPairs switch
+            {
+                0 => "icon_empty",
+                1 => "icon_1",
+                2 => "icon_2",
+                3 => "icon_3",
+                _ => ent.Comp.IsLocked ? "icon_ready" : "icon_ready_yellow",
+            };
+        }
+        else if (_tag.HasTag(ent, "RMCLaunchTube"))
         {
             var hasWarhead = _itemSlots.GetItemOrNull(ent, ent.Comp.WarheadSlotId) != null;
             var hasFuel = HasFuel(ent.Owner, ent.Comp);
